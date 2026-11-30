@@ -6,11 +6,11 @@ with a temporary directory, and do not start Docker.
 
 from __future__ import annotations
 
-from pathlib import Path
 import fcntl
 import os
 import uuid
 from contextlib import contextmanager
+from pathlib import Path
 
 @contextmanager
 def _locked(path: Path):

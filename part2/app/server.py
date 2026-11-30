@@ -13,10 +13,10 @@ port is reachable. serve() must use the host it is given.
 ##HELLO
 
 
+import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import json
 
 from app.queue import join, take
 
@@ -53,7 +53,7 @@ def handle_join(queue_file: Path):
                     data = json.loads(body.decode("utf-8"))
                     name = data["name"]
                     if not isinstance(name, str):
-                        raise ValueError("name must be a string")
+                        raise TypeError("name must be a string")
                     ticket = join(queue_file, name)
                 except (ValueError, KeyError, TypeError, UnicodeDecodeError):
                     self._send(400, "bad request")
