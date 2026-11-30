@@ -20,6 +20,7 @@ from pathlib import Path
 
 from app.queue import join, take
 
+
 def handle_join(queue_file: Path):
 
     class Handler(BaseHTTPRequestHandler):

@@ -12,6 +12,7 @@ import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
+
 @contextmanager
 def _locked(path: Path):
     lock_path = path.parent / "queue.lock"
